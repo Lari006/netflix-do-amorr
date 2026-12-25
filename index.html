@@ -1,1 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix do Amor ❤️</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px;color:#e50914;
+ font-size:27px;font-weight:bold;
+ background:#080808
+}
+.hero{
+ min-height:420px;padding:100px 25px 45px;
+ background:linear-gradient(0deg,#080808,transparent),
+ radial-gradient(circle at top right,#a51d45,#260817 65%,#080808);
+}
+.hero h1{font-size:48px;margin:15px 0}
+.hero p{line-height:1.7;max-width:600px}
+button{
+ border:0;border-radius:5px;padding:13px 20px;
+ font-weight:bold;cursor:pointer;margin:5px
+}
+.play{background:white;color:black}
+main{padding:20px}
+h2{margin-top:35px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px
+}
+.card{
+ background:#1c1c1c;border-radius:8px;
+ overflow:hidden
+}
+.cover{
+ height:145px;padding:20px;
+ display:flex;align-items:end;
+ background:linear-gradient(135deg,#31091a,#c02d55)
+}
+.card:nth-child(2) .cover{background:linear-gradient(135deg,#10213d,#4776a5)}
+.card:nth-child(3) .cover{background:linear-gradient(135deg,#35230b,#b88642)}
+.card:nth-child(4) .cover{background:linear-gradient(135deg,#360c19,#9d3450)}
+.card:nth-child(5) .cover{background:linear-gradient(135deg,#25102e,#844a91)}
+.card:nth-child(6) .cover{background:linear-gradient(135deg,#07372c,#318b68)}
+.content{padding:17px}
+.content p{color:#ccc;line-height:1.6;font-size:14px}
+.content button{background:#e50914;color:white}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000e;padding:20px;
+ align-items:center;justify-content:center
+}
+.modal.show{display:flex}
+.box{
+ background:#202020;padding:25px;
+ border-radius:10px;max-width:650px;
+ width:100%;max-height:85vh;overflow:auto
+}
+.box h2{color:#ff6379}
+.box p{white-space:pre-line;line-height:1.8}
+.close{float:right;background:#444;color:white}
+footer{text-align:center;padding:35px;color:#aaa}
+</style>
+</head>
+
+<body>
+
+<header>NETFLIX DO AMOR ❤️</header>
+
+<section class="hero">
+<p>NETFLIX ORIGINAL • ESPECIAL DE NATAL</p>
+<h1>Uma história<br>chamada nós</h1>
+<p>
+Duas mulheres, uma conexão inesperada,
+muitas risadas, saudade, carinho e uma história
+que ainda está longe de terminar.
+</p>
+<button class="play" onclick="assistir('inicio')">
+▶ Assistir agora
+</button>
+</section>
+
+<main>
+<h2>❤️ Continue assistindo à nossa história</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="cover">ROMANCE ORIGINAL</div>
+<div class="content">
+<h3>Minha série favorita é você</h3>
+<p>Uma história sobre como você se tornou parte dos meus dias.</p>
+<button onclick="assistir('serie')">▶ Assistir</button>
+</div>
+</div>
+
+<div class="card">
+<div class="cover">AMOR À DISTÂNCIA</div>
+<div class="content">
+<h3>Amor que atravessa a tela</h3>
+<p>Sobre a saudade, a distância e a vontade de estar pertinho.</p>
+<button onclick="assistir('distancia')">▶ Assistir</button>
+</div>
+</div>
+
+<div class="card">
+<div class="cover">ESCOLHA DO CORAÇÃO</div>
+<div class="content">
+<h3>A melhor escolha do meu elenco</h3>
+<p>Por que escolheria você para continuar essa história.</p>
+<button onclick="assistir('escolha')">▶ Assistir</button>
+</div>
+</div>
+
+<div class="card">
+<div class="cover">PRÓXIMAS CENAS</div>
+<div class="content">
+<h3>Cenas que quero viver contigo</h3>
+<p>Todos os momentos que ainda sonho em viver ao seu lado.</p>
+<button onclick="assistir('futuro')">▶ Assistir</button>
+</div>
+</div>
+
+<div class="card">
+<div class="cover">CLASSIFICAÇÃO 18+ 🔥</div>
+<div class="content">
+<h3>Proibido assistir sem sentir saudade</h3>
+<p>Uma história de desejo, intimidade e muita química.</p>
+<button onclick="assistir('intimidade')">▶ Assistir</button>
+</div>
+</div>
+
+<div class="card">
+<div class="cover">ESPECIAL DE NATAL</div>
+<div class="content">
+<h3>Meu presente é você</h3>
+<p>Uma declaração especial para este Natal.</p>
+<button onclick="assistir('natal')">▶ Assistir</button>
+</div>
+</div>
+
+</div>
+
+<h2>🍿 Uma história sem créditos finais</h2>
+<p style="line-height:1.8;color:#ddd">
+Mais abraços, mais beijos, mais dates de séries,
+mais conversas, mais risadas e muitos momentos juntas.
+<br><br>
+Porque, se depender de mim, ainda teremos
+muitas temporadas pela frente. ❤️
+</p>
+
+</main>
+
+<div class="modal" id="modal">
+<div class="box">
+<button class="close" onclick="fechar()">✕ Fechar</button>
+<h2 id="titulo"></h2>
+<p id="texto"></p>
+</div>
+</div>
+
+<footer>
+Feito especialmente para você ❤️
+<br><br>
+FIM? NUNCA. NOSSA HISTÓRIA CONTINUA...
+</footer>
+
+<script>
+const episodios={
+
+inicio:[
+"Uma história chamada nós",
+"Duas mulheres que se encontraram sem imaginar que uma conversa poderia se transformar em algo tão especial. Entre risadas, dates de séries, conversas que nunca parecem suficientes e uma saudade que a distância insiste em aumentar, elas foram descobrindo que existem pessoas que chegam devagar e conquistam um espaço enorme dentro da gente.\n\nEssa é uma história que ainda está sendo escrita. E espero que você queira continuar sendo a minha protagonista."
+],
+
+serie:[
+"Minha série favorita é você",
+"Se alguém me perguntasse qual é minha série favorita, eu provavelmente responderia que é a nossa história.\n\nVocê se tornou parte da minha rotina, dos meus pensamentos e dos meus sorrisos mais espontâneos. Gosto de saber como foi seu dia, ouvir sua voz, compartilhar pequenas coisas e conversar sobre assuntos que talvez não tenham importância para mais ninguém, mas que, quando são com você, se tornam especiais.\n\nAmo nossos dates de séries, nossas opiniões sobre os episódios, nossas brincadeiras e até quando discordamos sobre alguma coisa.\n\nNão quero acompanhar somente os episódios felizes da sua vida. Quero conhecer suas fases, seus sonhos, suas dificuldades e suas conquistas.\n\nVocê se tornou uma das minhas histórias favoritas, e eu não quero chegar ao último episódio tão cedo."
+],
+
+distancia:[
+"Amor que atravessa a tela",
+"Às vezes fico imaginando como seria ter você aqui. Poder te abraçar depois de uma conversa, beijar sua testa, fazer carinho no seu cabelo e simplesmente ficar pertinho.\n\nA distância faz a gente sentir falta até de momentos que ainda nem viveu.\n\nMas existe algo bonito em perceber que, mesmo longe, você consegue estar tão presente. Sua voz me acalma, suas risadas melhoram meus dias e sua preocupação comigo me faz sentir acolhida.\n\nQuero que um dia nossas chamadas terminem com um beijo de verdade, e não com uma tela desligada."
+],
+
+escolha:[
+"A melhor escolha do meu elenco",
+"Se minha vida fosse um filme e eu pudesse escolher quem estaria comigo nas próximas cenas, escolheria você.\n\nNão porque acredito que tudo será perfeito, mas porque gosto do que sinto quando estou com você.\n\nGosto da sua risada, do seu jeito, das nossas conversas e da maneira como você consegue deixar meus dias mais leves.\n\nNão quero prometer uma história sem dificuldades. Quero construir uma história verdadeira, com carinho, respeito, cumplicidade e vontade de continuar escolhendo uma à outra.\n\nE, se você também quiser, ainda temos muitas cenas bonitas para viver."
+],
+
+futuro:[
+"Cenas que quero viver contigo",
+"Quero nosso abraço demorado, aquele em que toda a saudade finalmente encontra um lugar para descansar.\n\nQuero nossos passeios, nossas fotos juntas, nossas noites de filme, nossas conversas até tarde e até aquelas pequenas discussões sobre o que vamos comer.\n\nQuero poder te fazer carinho quando estiver cansada, te beijar quando estiver sorrindo e ficar pertinho de você sem precisar inventar um motivo.\n\nQuero construir lembranças que, no futuro, façam a gente sorrir quando lembrar de como tudo começou.\n\nMeu sonho não é viver um filme perfeito. É viver momentos reais com você."
+],
+
+intimidade:[
+"Proibido assistir sem sentir saudade",
+"Essa produção também tem seus momentos de provocação KKKKKKK.\n\nPorque, além de todo esse carinho, existe a vontade de te beijar, sentir seu toque, descobrir suas reações de pertinho e transformar toda essa tensão acumulada em momentos reais.\n\nNossa intimidade tem uma química maravilhosa, nossas conversas têm suas provocações e a produção precisa liberar logo esse episódio presencial.\n\nClassificação 18+, lançamento aguardado ansiosamente KKKKKKK.\n\nMas, brincadeiras à parte, gosto de saber que existe muito mais do que desejo entre nós. Existe carinho, conexão e vontade de estar perto."
+],
+
+natal:[
+"Especial de Natal: Meu presente é você",
+"Neste Natal, queria poder te entregar algo além de uma mensagem bonita. Queria te dar um abraço daqueles que fazem a gente esquecer por alguns segundos tudo o que existe lá fora.\n\nVocê foi uma surpresa muito bonita na minha vida. Alguém que chegou e, aos poucos, conquistou um espaço que talvez nem imaginasse.\n\nEspero que este seja apenas um dos muitos Natais em que eu possa demonstrar meu carinho por você.\n\nQue ainda tenhamos muitos encontros, risadas, conversas, abraços e motivos para agradecer por termos nos encontrado.\n\nSe pudesse escolher um presente neste Natal, seria a oportunidade de viver muitos outros momentos ao seu lado.\n\nFeliz Natal, meu bem. ❤️"
+]
+
+};
+
+function assistir(id){
+document.getElementById("titulo").innerText=episodios[id][0];
+document.getElementById("texto").innerText=episodios[id][1];
+document.getElementById("modal").classList.add("show");
+}
+function fechar(){
+document.getElementById("modal").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
